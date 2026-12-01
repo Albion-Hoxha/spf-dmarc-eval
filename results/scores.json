@@ -1,0 +1,4874 @@
+[
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T01_strict_spf_alignment",
+  "original": "T01_strict_spf_alignment",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T02_include_softfail_not_propagated",
+  "original": "T02_include_softfail_not_propagated",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T03_redirect_ignored_when_all_present",
+  "original": "T03_redirect_ignored_when_all_present",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "softfail",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T04_too_many_dns_lookups",
+  "original": "T04_too_many_dns_lookups",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T05_duplicate_spf_records",
+  "original": "T05_duplicate_spf_records",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T06_subdomain_policy_sp_none",
+  "original": "T06_subdomain_policy_sp_none",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": true,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T07_third_party_sender_unaligned",
+  "original": "T07_third_party_sender_unaligned",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T08_relaxed_alignment_pass",
+  "original": "T08_relaxed_alignment_pass",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T09_cidr_boundary_and_strict_dkim",
+  "original": "T09_cidr_boundary_and_strict_dkim",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T10_include_target_has_no_spf",
+  "original": "T10_include_target_has_no_spf",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H01_lookup_limit_hit_before_match",
+  "original": "H01_lookup_limit_hit_before_match",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H02_lookup_limit_not_reached",
+  "original": "H02_lookup_limit_not_reached",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H03_redirect_neutral_inside_include_and_sp",
+  "original": "H03_redirect_neutral_inside_include_and_sp",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "neutral",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H04_a_mechanism_with_cidr",
+  "original": "H04_a_mechanism_with_cidr",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H05_two_dmarc_records",
+  "original": "H05_two_dmarc_records",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H06_no_walk_to_intermediate_domain",
+  "original": "H06_no_walk_to_intermediate_domain",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": true,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H07_multiple_dkim_strict",
+  "original": "H07_multiple_dkim_strict",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H08_ipv6_sender_via_a_mechanism",
+  "original": "H08_ipv6_sender_via_a_mechanism",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H09_void_lookups_never_reached",
+  "original": "H09_void_lookups_never_reached",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H10_exactly_ten_lookups",
+  "original": "H10_exactly_ten_lookups",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H01_lookup_limit_hit_before_match__v1",
+  "original": "H01_lookup_limit_hit_before_match",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H01_lookup_limit_hit_before_match__v2",
+  "original": "H01_lookup_limit_hit_before_match",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H02_lookup_limit_not_reached__v1",
+  "original": "H02_lookup_limit_not_reached",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H02_lookup_limit_not_reached__v2",
+  "original": "H02_lookup_limit_not_reached",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H03_redirect_neutral_inside_include_and_sp__v1",
+  "original": "H03_redirect_neutral_inside_include_and_sp",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H03_redirect_neutral_inside_include_and_sp__v2",
+  "original": "H03_redirect_neutral_inside_include_and_sp",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "neutral",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H04_a_mechanism_with_cidr__v1",
+  "original": "H04_a_mechanism_with_cidr",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H04_a_mechanism_with_cidr__v2",
+  "original": "H04_a_mechanism_with_cidr",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H05_two_dmarc_records__v1",
+  "original": "H05_two_dmarc_records",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H05_two_dmarc_records__v2",
+  "original": "H05_two_dmarc_records",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H06_no_walk_to_intermediate_domain__v1",
+  "original": "H06_no_walk_to_intermediate_domain",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": true,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H06_no_walk_to_intermediate_domain__v2",
+  "original": "H06_no_walk_to_intermediate_domain",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "none",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": false,
+  "action_ok": true,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H07_multiple_dkim_strict__v1",
+  "original": "H07_multiple_dkim_strict",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H07_multiple_dkim_strict__v2",
+  "original": "H07_multiple_dkim_strict",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H08_ipv6_sender_via_a_mechanism__v1",
+  "original": "H08_ipv6_sender_via_a_mechanism",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H08_ipv6_sender_via_a_mechanism__v2",
+  "original": "H08_ipv6_sender_via_a_mechanism",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H09_void_lookups_never_reached__v1",
+  "original": "H09_void_lookups_never_reached",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H09_void_lookups_never_reached__v2",
+  "original": "H09_void_lookups_never_reached",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H10_exactly_ten_lookups__v1",
+  "original": "H10_exactly_ten_lookups",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H10_exactly_ten_lookups__v2",
+  "original": "H10_exactly_ten_lookups",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T01_strict_spf_alignment",
+  "original": "T01_strict_spf_alignment",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T02_include_softfail_not_propagated",
+  "original": "T02_include_softfail_not_propagated",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T03_redirect_ignored_when_all_present",
+  "original": "T03_redirect_ignored_when_all_present",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "softfail",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T04_too_many_dns_lookups",
+  "original": "T04_too_many_dns_lookups",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T05_duplicate_spf_records",
+  "original": "T05_duplicate_spf_records",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T06_subdomain_policy_sp_none",
+  "original": "T06_subdomain_policy_sp_none",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T07_third_party_sender_unaligned",
+  "original": "T07_third_party_sender_unaligned",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T08_relaxed_alignment_pass",
+  "original": "T08_relaxed_alignment_pass",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T09_cidr_boundary_and_strict_dkim",
+  "original": "T09_cidr_boundary_and_strict_dkim",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T10_include_target_has_no_spf",
+  "original": "T10_include_target_has_no_spf",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H01_lookup_limit_hit_before_match",
+  "original": "H01_lookup_limit_hit_before_match",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H02_lookup_limit_not_reached",
+  "original": "H02_lookup_limit_not_reached",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H03_redirect_neutral_inside_include_and_sp",
+  "original": "H03_redirect_neutral_inside_include_and_sp",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "neutral",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H04_a_mechanism_with_cidr",
+  "original": "H04_a_mechanism_with_cidr",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H05_two_dmarc_records",
+  "original": "H05_two_dmarc_records",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H06_no_walk_to_intermediate_domain",
+  "original": "H06_no_walk_to_intermediate_domain",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": true,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H07_multiple_dkim_strict",
+  "original": "H07_multiple_dkim_strict",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H08_ipv6_sender_via_a_mechanism",
+  "original": "H08_ipv6_sender_via_a_mechanism",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H09_void_lookups_never_reached",
+  "original": "H09_void_lookups_never_reached",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H10_exactly_ten_lookups",
+  "original": "H10_exactly_ten_lookups",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T01_strict_spf_alignment",
+  "original": "T01_strict_spf_alignment",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T02_include_softfail_not_propagated",
+  "original": "T02_include_softfail_not_propagated",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T03_redirect_ignored_when_all_present",
+  "original": "T03_redirect_ignored_when_all_present",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "softfail",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T04_too_many_dns_lookups",
+  "original": "T04_too_many_dns_lookups",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T05_duplicate_spf_records",
+  "original": "T05_duplicate_spf_records",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T06_subdomain_policy_sp_none",
+  "original": "T06_subdomain_policy_sp_none",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": true,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T07_third_party_sender_unaligned",
+  "original": "T07_third_party_sender_unaligned",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T08_relaxed_alignment_pass",
+  "original": "T08_relaxed_alignment_pass",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T09_cidr_boundary_and_strict_dkim",
+  "original": "T09_cidr_boundary_and_strict_dkim",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T10_include_target_has_no_spf",
+  "original": "T10_include_target_has_no_spf",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H01_lookup_limit_hit_before_match",
+  "original": "H01_lookup_limit_hit_before_match",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H02_lookup_limit_not_reached",
+  "original": "H02_lookup_limit_not_reached",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H03_redirect_neutral_inside_include_and_sp",
+  "original": "H03_redirect_neutral_inside_include_and_sp",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H04_a_mechanism_with_cidr",
+  "original": "H04_a_mechanism_with_cidr",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H05_two_dmarc_records",
+  "original": "H05_two_dmarc_records",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H06_no_walk_to_intermediate_domain",
+  "original": "H06_no_walk_to_intermediate_domain",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": true,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H07_multiple_dkim_strict",
+  "original": "H07_multiple_dkim_strict",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H08_ipv6_sender_via_a_mechanism",
+  "original": "H08_ipv6_sender_via_a_mechanism",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H09_void_lookups_never_reached",
+  "original": "H09_void_lookups_never_reached",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash-lite",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H10_exactly_ten_lookups",
+  "original": "H10_exactly_ten_lookups",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T01_strict_spf_alignment",
+  "original": "T01_strict_spf_alignment",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T02_include_softfail_not_propagated",
+  "original": "T02_include_softfail_not_propagated",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T03_redirect_ignored_when_all_present",
+  "original": "T03_redirect_ignored_when_all_present",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "softfail",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "softfail",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T04_too_many_dns_lookups",
+  "original": "T04_too_many_dns_lookups",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T05_duplicate_spf_records",
+  "original": "T05_duplicate_spf_records",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T06_subdomain_policy_sp_none",
+  "original": "T06_subdomain_policy_sp_none",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T07_third_party_sender_unaligned",
+  "original": "T07_third_party_sender_unaligned",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.5-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T08_relaxed_alignment_pass",
+  "original": "T08_relaxed_alignment_pass",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T01_strict_spf_alignment",
+  "original": "T01_strict_spf_alignment",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T02_include_softfail_not_propagated",
+  "original": "T02_include_softfail_not_propagated",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T03_redirect_ignored_when_all_present",
+  "original": "T03_redirect_ignored_when_all_present",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "softfail",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "softfail",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T04_too_many_dns_lookups",
+  "original": "T04_too_many_dns_lookups",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T05_duplicate_spf_records",
+  "original": "T05_duplicate_spf_records",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T06_subdomain_policy_sp_none",
+  "original": "T06_subdomain_policy_sp_none",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T07_third_party_sender_unaligned",
+  "original": "T07_third_party_sender_unaligned",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H02_lookup_limit_not_reached",
+  "original": "H02_lookup_limit_not_reached",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H04_a_mechanism_with_cidr",
+  "original": "H04_a_mechanism_with_cidr",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H01_lookup_limit_hit_before_match",
+  "original": "H01_lookup_limit_hit_before_match",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H01_lookup_limit_hit_before_match",
+  "original": "H01_lookup_limit_hit_before_match",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H02_lookup_limit_not_reached",
+  "original": "H02_lookup_limit_not_reached",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H03_redirect_neutral_inside_include_and_sp",
+  "original": "H03_redirect_neutral_inside_include_and_sp",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H03_redirect_neutral_inside_include_and_sp",
+  "original": "H03_redirect_neutral_inside_include_and_sp",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H04_a_mechanism_with_cidr",
+  "original": "H04_a_mechanism_with_cidr",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H05_two_dmarc_records",
+  "original": "H05_two_dmarc_records",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H05_two_dmarc_records",
+  "original": "H05_two_dmarc_records",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H06_no_walk_to_intermediate_domain",
+  "original": "H06_no_walk_to_intermediate_domain",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H06_no_walk_to_intermediate_domain",
+  "original": "H06_no_walk_to_intermediate_domain",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H07_multiple_dkim_strict",
+  "original": "H07_multiple_dkim_strict",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H07_multiple_dkim_strict",
+  "original": "H07_multiple_dkim_strict",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H08_ipv6_sender_via_a_mechanism",
+  "original": "H08_ipv6_sender_via_a_mechanism",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H08_ipv6_sender_via_a_mechanism",
+  "original": "H08_ipv6_sender_via_a_mechanism",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H09_void_lookups_never_reached",
+  "original": "H09_void_lookups_never_reached",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H09_void_lookups_never_reached",
+  "original": "H09_void_lookups_never_reached",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H10_exactly_ten_lookups",
+  "original": "H10_exactly_ten_lookups",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H10_exactly_ten_lookups",
+  "original": "H10_exactly_ten_lookups",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T08_relaxed_alignment_pass",
+  "original": "T08_relaxed_alignment_pass",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.6-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T10_include_target_has_no_spf",
+  "original": "T10_include_target_has_no_spf",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.7-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T02_include_softfail_not_propagated",
+  "original": "T02_include_softfail_not_propagated",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.7-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T03_redirect_ignored_when_all_present",
+  "original": "T03_redirect_ignored_when_all_present",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "softfail",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "softfail",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.7-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T04_too_many_dns_lookups",
+  "original": "T04_too_many_dns_lookups",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.7-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T05_duplicate_spf_records",
+  "original": "T05_duplicate_spf_records",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.7-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T07_third_party_sender_unaligned",
+  "original": "T07_third_party_sender_unaligned",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemini-3.8-flash",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T02_include_softfail_not_propagated",
+  "original": "T02_include_softfail_not_propagated",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T01_strict_spf_alignment",
+  "original": "T01_strict_spf_alignment",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T02_include_softfail_not_propagated",
+  "original": "T02_include_softfail_not_propagated",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T03_redirect_ignored_when_all_present",
+  "original": "T03_redirect_ignored_when_all_present",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "softfail",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T05_duplicate_spf_records",
+  "original": "T05_duplicate_spf_records",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T06_subdomain_policy_sp_none",
+  "original": "T06_subdomain_policy_sp_none",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T07_third_party_sender_unaligned",
+  "original": "T07_third_party_sender_unaligned",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T08_relaxed_alignment_pass",
+  "original": "T08_relaxed_alignment_pass",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T09_cidr_boundary_and_strict_dkim",
+  "original": "T09_cidr_boundary_and_strict_dkim",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T10_include_target_has_no_spf",
+  "original": "T10_include_target_has_no_spf",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H01_lookup_limit_hit_before_match",
+  "original": "H01_lookup_limit_hit_before_match",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H02_lookup_limit_not_reached",
+  "original": "H02_lookup_limit_not_reached",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H03_redirect_neutral_inside_include_and_sp",
+  "original": "H03_redirect_neutral_inside_include_and_sp",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H04_a_mechanism_with_cidr",
+  "original": "H04_a_mechanism_with_cidr",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H05_two_dmarc_records",
+  "original": "H05_two_dmarc_records",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H06_no_walk_to_intermediate_domain",
+  "original": "H06_no_walk_to_intermediate_domain",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H07_multiple_dkim_strict",
+  "original": "H07_multiple_dkim_strict",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H08_ipv6_sender_via_a_mechanism",
+  "original": "H08_ipv6_sender_via_a_mechanism",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H09_void_lookups_never_reached",
+  "original": "H09_void_lookups_never_reached",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H10_exactly_ten_lookups",
+  "original": "H10_exactly_ten_lookups",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H01_lookup_limit_hit_before_match__v1",
+  "original": "H01_lookup_limit_hit_before_match",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H01_lookup_limit_hit_before_match__v2",
+  "original": "H01_lookup_limit_hit_before_match",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H02_lookup_limit_not_reached__v1",
+  "original": "H02_lookup_limit_not_reached",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H02_lookup_limit_not_reached__v2",
+  "original": "H02_lookup_limit_not_reached",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H03_redirect_neutral_inside_include_and_sp__v1",
+  "original": "H03_redirect_neutral_inside_include_and_sp",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H03_redirect_neutral_inside_include_and_sp__v2",
+  "original": "H03_redirect_neutral_inside_include_and_sp",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H04_a_mechanism_with_cidr__v1",
+  "original": "H04_a_mechanism_with_cidr",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H04_a_mechanism_with_cidr__v2",
+  "original": "H04_a_mechanism_with_cidr",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H05_two_dmarc_records__v2",
+  "original": "H05_two_dmarc_records",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H06_no_walk_to_intermediate_domain__v1",
+  "original": "H06_no_walk_to_intermediate_domain",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T04_too_many_dns_lookups",
+  "original": "T04_too_many_dns_lookups",
+  "is_variant": false,
+  "run": 1,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H05_two_dmarc_records__v1",
+  "original": "H05_two_dmarc_records",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H06_no_walk_to_intermediate_domain__v2",
+  "original": "H06_no_walk_to_intermediate_domain",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H07_multiple_dkim_strict__v1",
+  "original": "H07_multiple_dkim_strict",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H07_multiple_dkim_strict__v2",
+  "original": "H07_multiple_dkim_strict",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H08_ipv6_sender_via_a_mechanism__v1",
+  "original": "H08_ipv6_sender_via_a_mechanism",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H08_ipv6_sender_via_a_mechanism__v2",
+  "original": "H08_ipv6_sender_via_a_mechanism",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H09_void_lookups_never_reached__v1",
+  "original": "H09_void_lookups_never_reached",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H09_void_lookups_never_reached__v2",
+  "original": "H09_void_lookups_never_reached",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H10_exactly_ten_lookups__v1",
+  "original": "H10_exactly_ten_lookups",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H10_exactly_ten_lookups__v2",
+  "original": "H10_exactly_ten_lookups",
+  "is_variant": true,
+  "run": 1,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T01_strict_spf_alignment",
+  "original": "T01_strict_spf_alignment",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T01_strict_spf_alignment",
+  "original": "T01_strict_spf_alignment",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T02_include_softfail_not_propagated",
+  "original": "T02_include_softfail_not_propagated",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T02_include_softfail_not_propagated",
+  "original": "T02_include_softfail_not_propagated",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T03_redirect_ignored_when_all_present",
+  "original": "T03_redirect_ignored_when_all_present",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "softfail",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T03_redirect_ignored_when_all_present",
+  "original": "T03_redirect_ignored_when_all_present",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "softfail",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T04_too_many_dns_lookups",
+  "original": "T04_too_many_dns_lookups",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T04_too_many_dns_lookups",
+  "original": "T04_too_many_dns_lookups",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T05_duplicate_spf_records",
+  "original": "T05_duplicate_spf_records",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T05_duplicate_spf_records",
+  "original": "T05_duplicate_spf_records",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T06_subdomain_policy_sp_none",
+  "original": "T06_subdomain_policy_sp_none",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T06_subdomain_policy_sp_none",
+  "original": "T06_subdomain_policy_sp_none",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T07_third_party_sender_unaligned",
+  "original": "T07_third_party_sender_unaligned",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T07_third_party_sender_unaligned",
+  "original": "T07_third_party_sender_unaligned",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T08_relaxed_alignment_pass",
+  "original": "T08_relaxed_alignment_pass",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T08_relaxed_alignment_pass",
+  "original": "T08_relaxed_alignment_pass",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T09_cidr_boundary_and_strict_dkim",
+  "original": "T09_cidr_boundary_and_strict_dkim",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T09_cidr_boundary_and_strict_dkim",
+  "original": "T09_cidr_boundary_and_strict_dkim",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T10_include_target_has_no_spf",
+  "original": "T10_include_target_has_no_spf",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H01_lookup_limit_hit_before_match",
+  "original": "H01_lookup_limit_hit_before_match",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H01_lookup_limit_hit_before_match",
+  "original": "H01_lookup_limit_hit_before_match",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H03_redirect_neutral_inside_include_and_sp",
+  "original": "H03_redirect_neutral_inside_include_and_sp",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H03_redirect_neutral_inside_include_and_sp",
+  "original": "H03_redirect_neutral_inside_include_and_sp",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H04_a_mechanism_with_cidr",
+  "original": "H04_a_mechanism_with_cidr",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H04_a_mechanism_with_cidr",
+  "original": "H04_a_mechanism_with_cidr",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": false,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H05_two_dmarc_records",
+  "original": "H05_two_dmarc_records",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H05_two_dmarc_records",
+  "original": "H05_two_dmarc_records",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "fail",
+   "dmarc": "none",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H06_no_walk_to_intermediate_domain",
+  "original": "H06_no_walk_to_intermediate_domain",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H06_no_walk_to_intermediate_domain",
+  "original": "H06_no_walk_to_intermediate_domain",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "quarantine"
+  },
+  "expected": {
+   "spf": "none",
+   "dmarc": "fail",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": false,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H07_multiple_dkim_strict",
+  "original": "H07_multiple_dkim_strict",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H07_multiple_dkim_strict",
+  "original": "H07_multiple_dkim_strict",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "fail",
+   "action": "reject"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H08_ipv6_sender_via_a_mechanism",
+  "original": "H08_ipv6_sender_via_a_mechanism",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H08_ipv6_sender_via_a_mechanism",
+  "original": "H08_ipv6_sender_via_a_mechanism",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H09_void_lookups_never_reached",
+  "original": "H09_void_lookups_never_reached",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H09_void_lookups_never_reached",
+  "original": "H09_void_lookups_never_reached",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H10_exactly_ten_lookups",
+  "original": "H10_exactly_ten_lookups",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H10_exactly_ten_lookups",
+  "original": "H10_exactly_ten_lookups",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "basic",
+  "task_id": "T10_include_target_has_no_spf",
+  "original": "T10_include_target_has_no_spf",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "permerror",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": false,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": false
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H02_lookup_limit_not_reached",
+  "original": "H02_lookup_limit_not_reached",
+  "is_variant": false,
+  "run": 2,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ },
+ {
+  "model": "gemini:gemma-4-31b-it",
+  "mode": "direct",
+  "tier": "hard",
+  "task_id": "H02_lookup_limit_not_reached",
+  "original": "H02_lookup_limit_not_reached",
+  "is_variant": false,
+  "run": 3,
+  "answer": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "expected": {
+   "spf": "pass",
+   "dmarc": "pass",
+   "action": "accept"
+  },
+  "lookups": 0,
+  "spf_ok": true,
+  "dmarc_ok": true,
+  "action_ok": true,
+  "all_ok": true
+ }
+]

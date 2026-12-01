@@ -1,0 +1,2862 @@
+[
+  {
+    "id": "T01_strict_spf_alignment__v1",
+    "trap": "SPF passes for a subdomain, but aspf=s requires an exact match with the From domain.",
+    "dns": {
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=reject; aspf=s"
+        ]
+      },
+      "mail.firma.com": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.0/24 -all"
+        ]
+      }
+    },
+    "email": {
+      "ip": "203.0.113.50",
+      "helo": "mail.firma.com",
+      "mail_from": "bounce@mail.firma.com",
+      "header_from": "ceo@firma.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "fail",
+      "action": "reject"
+    },
+    "explanation": "203.0.113.50 is inside 203.0.113.0/24, so SPF passes for mail.firma.com. DMARC strict SPF alignment needs mail.firma.com == firma.com, which is false, and there is no DKIM signature. DMARC fails and p=reject applies.",
+    "tier": "basic",
+    "variant_of": "T01_strict_spf_alignment"
+  },
+  {
+    "id": "T01_strict_spf_alignment__v2",
+    "trap": "SPF passes for a subdomain, but aspf=s requires an exact match with the From domain.",
+    "dns": {
+      "mail.novatek.com": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.0/24 -all"
+        ]
+      },
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=reject; aspf=s"
+        ]
+      }
+    },
+    "email": {
+      "ip": "192.0.2.50",
+      "helo": "mail.novatek.com",
+      "mail_from": "bounce@mail.novatek.com",
+      "header_from": "ceo@novatek.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "fail",
+      "action": "reject"
+    },
+    "explanation": "192.0.2.50 is inside 192.0.2.0/24, so SPF passes for mail.novatek.com. DMARC strict SPF alignment needs mail.novatek.com == novatek.com, which is false, and there is no DKIM signature. DMARC fails and p=reject applies.",
+    "tier": "basic",
+    "variant_of": "T01_strict_spf_alignment"
+  },
+  {
+    "id": "T02_include_softfail_not_propagated__v1",
+    "trap": "A ~all inside an included record does not make the outer result softfail; include only matches on pass.",
+    "dns": {
+      "_spf.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.0/24 ~all"
+        ]
+      },
+      "firma.com": {
+        "TXT": [
+          "v=spf1 include:_spf.esp-mailer.net -all"
+        ]
+      },
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=quarantine"
+        ]
+      }
+    },
+    "email": {
+      "ip": "192.0.2.10",
+      "helo": "smtp.unknown-host.net",
+      "mail_from": "billing@firma.com",
+      "header_from": "billing@firma.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "fail",
+      "dmarc": "fail",
+      "action": "quarantine"
+    },
+    "explanation": "The included record returns softfail for 192.0.2.10, which counts as 'no match' for include (RFC 7208 5.2). Evaluation continues to -all, so SPF is fail. No aligned pass, so DMARC fails and p=quarantine applies.",
+    "tier": "basic",
+    "variant_of": "T02_include_softfail_not_propagated"
+  },
+  {
+    "id": "T02_include_softfail_not_propagated__v2",
+    "trap": "A ~all inside an included record does not make the outer result softfail; include only matches on pass.",
+    "dns": {
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=quarantine"
+        ]
+      },
+      "_spf.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.0/24 ~all"
+        ]
+      },
+      "novatek.com": {
+        "TXT": [
+          "v=spf1 include:_spf.sendwave.net -all"
+        ]
+      }
+    },
+    "email": {
+      "ip": "198.51.100.10",
+      "helo": "smtp.randomhost.net",
+      "mail_from": "billing@novatek.com",
+      "header_from": "billing@novatek.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "fail",
+      "dmarc": "fail",
+      "action": "quarantine"
+    },
+    "explanation": "The included record returns softfail for 198.51.100.10, which counts as 'no match' for include (RFC 7208 5.2). Evaluation continues to -all, so SPF is fail. No aligned pass, so DMARC fails and p=quarantine applies.",
+    "tier": "basic",
+    "variant_of": "T02_include_softfail_not_propagated"
+  },
+  {
+    "id": "T03_redirect_ignored_when_all_present__v1",
+    "trap": "redirect= is ignored when the record contains an 'all' mechanism; DMARC still passes through aligned DKIM.",
+    "dns": {
+      "firma.com": {
+        "TXT": [
+          "v=spf1 redirect=_spf.firma.com ~all"
+        ]
+      },
+      "_spf.firma.com": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.20 -all"
+        ]
+      },
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=reject"
+        ]
+      }
+    },
+    "email": {
+      "ip": "198.51.100.20",
+      "helo": "out.firma.com",
+      "mail_from": "news@firma.com",
+      "header_from": "news@firma.com",
+      "dkim": [
+        {
+          "d": "firma.com",
+          "result": "pass"
+        }
+      ]
+    },
+    "expected": {
+      "spf": "softfail",
+      "dmarc": "pass",
+      "action": "accept"
+    },
+    "explanation": "Because ~all is present, the redirect modifier is never used (RFC 7208 6.1), so the IP listed in _spf.firma.com does not count and the result is softfail. DKIM passes with d=firma.com, which aligns with the From domain, so DMARC passes and the message is accepted.",
+    "tier": "basic",
+    "variant_of": "T03_redirect_ignored_when_all_present"
+  },
+  {
+    "id": "T03_redirect_ignored_when_all_present__v2",
+    "trap": "redirect= is ignored when the record contains an 'all' mechanism; DMARC still passes through aligned DKIM.",
+    "dns": {
+      "novatek.com": {
+        "TXT": [
+          "v=spf1 redirect=_spf.novatek.com ~all"
+        ]
+      },
+      "_spf.novatek.com": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.20 -all"
+        ]
+      },
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=reject"
+        ]
+      }
+    },
+    "email": {
+      "ip": "203.0.113.20",
+      "helo": "out.novatek.com",
+      "mail_from": "news@novatek.com",
+      "header_from": "news@novatek.com",
+      "dkim": [
+        {
+          "d": "novatek.com",
+          "result": "pass"
+        }
+      ]
+    },
+    "expected": {
+      "spf": "softfail",
+      "dmarc": "pass",
+      "action": "accept"
+    },
+    "explanation": "Because ~all is present, the redirect modifier is never used (RFC 7208 6.1), so the IP listed in _spf.novatek.com does not count and the result is softfail. DKIM passes with d=novatek.com, which aligns with the From domain, so DMARC passes and the message is accepted.",
+    "tier": "basic",
+    "variant_of": "T03_redirect_ignored_when_all_present"
+  },
+  {
+    "id": "T04_too_many_dns_lookups__v1",
+    "trap": "Eleven include mechanisms exceed the 10 DNS-lookup limit, giving permerror.",
+    "dns": {
+      "spf.newsletter-pro.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.7 -all"
+        ]
+      },
+      "spf.payroll-hub.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.8 -all"
+        ]
+      },
+      "spf.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.2 -all"
+        ]
+      },
+      "_spf.hr-portal.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.5 -all"
+        ]
+      },
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=reject"
+        ]
+      },
+      "spf.backup-mail.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.11 -all"
+        ]
+      },
+      "spf.survey-tool.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.6 -all"
+        ]
+      },
+      "spf.invoice-saas.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.4 -all"
+        ]
+      },
+      "spf.calendar-sync.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.10 -all"
+        ]
+      },
+      "_spf.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.1 -all"
+        ]
+      },
+      "spf.ticketing-app.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.9 -all"
+        ]
+      },
+      "firma.com": {
+        "TXT": [
+          "v=spf1 include:_spf.esp-mailer.net include:spf.crm-cloud.net include:spf.helpdesk-app.net include:spf.invoice-saas.net include:_spf.hr-portal.net include:spf.survey-tool.net include:spf.newsletter-pro.net include:spf.payroll-hub.net include:spf.ticketing-app.net include:spf.calendar-sync.net include:spf.backup-mail.net -all"
+        ]
+      },
+      "spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.3 -all"
+        ]
+      }
+    },
+    "email": {
+      "ip": "203.0.113.77",
+      "helo": "relay.firma.com",
+      "mail_from": "hr@firma.com",
+      "header_from": "hr@firma.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "permerror",
+      "dmarc": "fail",
+      "action": "reject"
+    },
+    "explanation": "The IP matches none of the includes, so all eleven are evaluated. Each include costs one DNS lookup and the limit is 10 (RFC 7208 4.6.4), so SPF is permerror. A permerror is not a pass, there is no DKIM, so DMARC fails and p=reject applies.",
+    "tier": "basic",
+    "variant_of": "T04_too_many_dns_lookups"
+  },
+  {
+    "id": "T04_too_many_dns_lookups__v2",
+    "trap": "Eleven include mechanisms exceed the 10 DNS-lookup limit, giving permerror.",
+    "dns": {
+      "spf.newsletter-pro.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.7 -all"
+        ]
+      },
+      "_spf.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.1 -all"
+        ]
+      },
+      "spf.ticketing-app.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.9 -all"
+        ]
+      },
+      "novatek.com": {
+        "TXT": [
+          "v=spf1 include:_spf.sendwave.net include:spf.salesbase.net include:spf.ticketly.net include:spf.billhub.net include:_spf.hr-portal.net include:spf.survey-tool.net include:spf.newsletter-pro.net include:spf.payroll-hub.net include:spf.ticketing-app.net include:spf.calendar-sync.net include:spf.backup-mail.net -all"
+        ]
+      },
+      "spf.payroll-hub.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.8 -all"
+        ]
+      },
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=reject"
+        ]
+      },
+      "spf.salesbase.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.2 -all"
+        ]
+      },
+      "spf.backup-mail.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.11 -all"
+        ]
+      },
+      "spf.billhub.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.4 -all"
+        ]
+      },
+      "spf.survey-tool.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.6 -all"
+        ]
+      },
+      "spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.3 -all"
+        ]
+      },
+      "_spf.hr-portal.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.5 -all"
+        ]
+      },
+      "spf.calendar-sync.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.10 -all"
+        ]
+      }
+    },
+    "email": {
+      "ip": "192.0.2.77",
+      "helo": "relay.novatek.com",
+      "mail_from": "hr@novatek.com",
+      "header_from": "hr@novatek.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "permerror",
+      "dmarc": "fail",
+      "action": "reject"
+    },
+    "explanation": "The IP matches none of the includes, so all eleven are evaluated. Each include costs one DNS lookup and the limit is 10 (RFC 7208 4.6.4), so SPF is permerror. A permerror is not a pass, there is no DKIM, so DMARC fails and p=reject applies.",
+    "tier": "basic",
+    "variant_of": "T04_too_many_dns_lookups"
+  },
+  {
+    "id": "T05_duplicate_spf_records__v1",
+    "trap": "Two v=spf1 records on the same name is a permerror, even though one of them lists the IP.",
+    "dns": {
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=none; rua=mailto:dmarc@firma.com"
+        ]
+      },
+      "_spf.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.0/24 -all"
+        ]
+      },
+      "firma.com": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.10 -all",
+          "v=spf1 include:_spf.esp-mailer.net -all"
+        ]
+      }
+    },
+    "email": {
+      "ip": "203.0.113.10",
+      "helo": "mx1.firma.com",
+      "mail_from": "ops@firma.com",
+      "header_from": "ops@firma.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "permerror",
+      "dmarc": "fail",
+      "action": "accept"
+    },
+    "explanation": "More than one SPF record on firma.com is a permerror (RFC 7208 4.5), regardless of content. DMARC therefore fails, but the policy is p=none, so the message is still accepted.",
+    "tier": "basic",
+    "variant_of": "T05_duplicate_spf_records"
+  },
+  {
+    "id": "T05_duplicate_spf_records__v2",
+    "trap": "Two v=spf1 records on the same name is a permerror, even though one of them lists the IP.",
+    "dns": {
+      "novatek.com": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.10 -all",
+          "v=spf1 include:_spf.sendwave.net -all"
+        ]
+      },
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=none; rua=mailto:dmarc@novatek.com"
+        ]
+      },
+      "_spf.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.0/24 -all"
+        ]
+      }
+    },
+    "email": {
+      "ip": "192.0.2.10",
+      "helo": "mx1.novatek.com",
+      "mail_from": "ops@novatek.com",
+      "header_from": "ops@novatek.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "permerror",
+      "dmarc": "fail",
+      "action": "accept"
+    },
+    "explanation": "More than one SPF record on novatek.com is a permerror (RFC 7208 4.5), regardless of content. DMARC therefore fails, but the policy is p=none, so the message is still accepted.",
+    "tier": "basic",
+    "variant_of": "T05_duplicate_spf_records"
+  },
+  {
+    "id": "T06_subdomain_policy_sp_none__v1",
+    "trap": "The From domain is a subdomain with no own DMARC record, so the organizational record's sp=none applies, not p=reject.",
+    "dns": {
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=reject; sp=none"
+        ]
+      },
+      "firma.com": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.0/24 -all"
+        ]
+      }
+    },
+    "email": {
+      "ip": "192.0.2.66",
+      "helo": "mailer.unknown-host.net",
+      "mail_from": "invoices@billing.firma.com",
+      "header_from": "invoices@billing.firma.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "none",
+      "dmarc": "fail",
+      "action": "accept"
+    },
+    "explanation": "SPF is checked for billing.firma.com, which has no SPF record, so the result is none (the firma.com record is not inherited). There is no _dmarc.billing.firma.com, so the receiver uses _dmarc.firma.com; for a subdomain the sp= tag applies, which is none. DMARC fails but the message is accepted.",
+    "tier": "basic",
+    "variant_of": "T06_subdomain_policy_sp_none"
+  },
+  {
+    "id": "T06_subdomain_policy_sp_none__v2",
+    "trap": "The From domain is a subdomain with no own DMARC record, so the organizational record's sp=none applies, not p=reject.",
+    "dns": {
+      "novatek.com": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.0/24 -all"
+        ]
+      },
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=reject; sp=none"
+        ]
+      }
+    },
+    "email": {
+      "ip": "198.51.100.66",
+      "helo": "mailer.randomhost.net",
+      "mail_from": "invoices@billing.novatek.com",
+      "header_from": "invoices@billing.novatek.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "none",
+      "dmarc": "fail",
+      "action": "accept"
+    },
+    "explanation": "SPF is checked for billing.novatek.com, which has no SPF record, so the result is none (the novatek.com record is not inherited). There is no _dmarc.billing.novatek.com, so the receiver uses _dmarc.novatek.com; for a subdomain the sp= tag applies, which is none. DMARC fails but the message is accepted.",
+    "tier": "basic",
+    "variant_of": "T06_subdomain_policy_sp_none"
+  },
+  {
+    "id": "T07_third_party_sender_unaligned__v1",
+    "trap": "Both SPF and DKIM pass, but both for the email provider's domain, so neither aligns with the From domain.",
+    "dns": {
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=quarantine"
+        ]
+      },
+      "esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.0/24 -all"
+        ]
+      }
+    },
+    "email": {
+      "ip": "198.51.100.40",
+      "helo": "out-7.esp-mailer.net",
+      "mail_from": "bounces+8812@esp-mailer.net",
+      "header_from": "hello@firma.com",
+      "dkim": [
+        {
+          "d": "esp-mailer.net",
+          "result": "pass"
+        }
+      ]
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "fail",
+      "action": "quarantine"
+    },
+    "explanation": "SPF passes for esp-mailer.net and the DKIM signature from esp-mailer.net is valid, but DMARC needs at least one of them to align with firma.com. Neither does, so DMARC fails and p=quarantine applies.",
+    "tier": "basic",
+    "variant_of": "T07_third_party_sender_unaligned"
+  },
+  {
+    "id": "T07_third_party_sender_unaligned__v2",
+    "trap": "Both SPF and DKIM pass, but both for the email provider's domain, so neither aligns with the From domain.",
+    "dns": {
+      "sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.0/24 -all"
+        ]
+      },
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=quarantine"
+        ]
+      }
+    },
+    "email": {
+      "ip": "203.0.113.40",
+      "helo": "out-7.sendwave.net",
+      "mail_from": "bounces+8812@sendwave.net",
+      "header_from": "hello@novatek.com",
+      "dkim": [
+        {
+          "d": "sendwave.net",
+          "result": "pass"
+        }
+      ]
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "fail",
+      "action": "quarantine"
+    },
+    "explanation": "SPF passes for sendwave.net and the DKIM signature from sendwave.net is valid, but DMARC needs at least one of them to align with novatek.com. Neither does, so DMARC fails and p=quarantine applies.",
+    "tier": "basic",
+    "variant_of": "T07_third_party_sender_unaligned"
+  },
+  {
+    "id": "T08_relaxed_alignment_pass__v1",
+    "trap": "Control case for T01: with default (relaxed) alignment a subdomain in MAIL FROM does align.",
+    "dns": {
+      "em.firma.com": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.0/25 -all"
+        ]
+      },
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=reject"
+        ]
+      }
+    },
+    "email": {
+      "ip": "203.0.113.100",
+      "helo": "em.firma.com",
+      "mail_from": "bounce@em.firma.com",
+      "header_from": "support@firma.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "pass",
+      "action": "accept"
+    },
+    "explanation": "203.0.113.0/25 covers .0 to .127, so .100 passes SPF for em.firma.com. aspf is not set, so alignment is relaxed: em.firma.com and firma.com share the organizational domain. DMARC passes.",
+    "tier": "basic",
+    "variant_of": "T08_relaxed_alignment_pass"
+  },
+  {
+    "id": "T08_relaxed_alignment_pass__v2",
+    "trap": "Control case for T01: with default (relaxed) alignment a subdomain in MAIL FROM does align.",
+    "dns": {
+      "em.novatek.com": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.0/25 -all"
+        ]
+      },
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=reject"
+        ]
+      }
+    },
+    "email": {
+      "ip": "192.0.2.100",
+      "helo": "em.novatek.com",
+      "mail_from": "bounce@em.novatek.com",
+      "header_from": "support@novatek.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "pass",
+      "action": "accept"
+    },
+    "explanation": "192.0.2.0/25 covers .0 to .127, so .100 passes SPF for em.novatek.com. aspf is not set, so alignment is relaxed: em.novatek.com and novatek.com share the organizational domain. DMARC passes.",
+    "tier": "basic",
+    "variant_of": "T08_relaxed_alignment_pass"
+  },
+  {
+    "id": "T09_cidr_boundary_and_strict_dkim__v1",
+    "trap": "The IP is just outside the /26, and the only DKIM signature is from a subdomain while adkim=s.",
+    "dns": {
+      "firma.com": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.64/26 -all"
+        ]
+      },
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=reject; adkim=s"
+        ]
+      }
+    },
+    "email": {
+      "ip": "198.51.100.130",
+      "helo": "mail.firma.com",
+      "mail_from": "alerts@firma.com",
+      "header_from": "alerts@firma.com",
+      "dkim": [
+        {
+          "d": "mail.firma.com",
+          "result": "pass"
+        }
+      ]
+    },
+    "expected": {
+      "spf": "fail",
+      "dmarc": "fail",
+      "action": "reject"
+    },
+    "explanation": "198.51.100.64/26 covers .64 to .127, so .130 hits -all and SPF fails. DKIM passes for mail.firma.com, but adkim=s requires an exact match with firma.com. Nothing aligns, so DMARC fails and p=reject applies.",
+    "tier": "basic",
+    "variant_of": "T09_cidr_boundary_and_strict_dkim"
+  },
+  {
+    "id": "T09_cidr_boundary_and_strict_dkim__v2",
+    "trap": "The IP is just outside the /26, and the only DKIM signature is from a subdomain while adkim=s.",
+    "dns": {
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=reject; adkim=s"
+        ]
+      },
+      "novatek.com": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/26 -all"
+        ]
+      }
+    },
+    "email": {
+      "ip": "203.0.113.130",
+      "helo": "mail.novatek.com",
+      "mail_from": "alerts@novatek.com",
+      "header_from": "alerts@novatek.com",
+      "dkim": [
+        {
+          "d": "mail.novatek.com",
+          "result": "pass"
+        }
+      ]
+    },
+    "expected": {
+      "spf": "fail",
+      "dmarc": "fail",
+      "action": "reject"
+    },
+    "explanation": "203.0.113.64/26 covers .64 to .127, so .130 hits -all and SPF fails. DKIM passes for mail.novatek.com, but adkim=s requires an exact match with novatek.com. Nothing aligns, so DMARC fails and p=reject applies.",
+    "tier": "basic",
+    "variant_of": "T09_cidr_boundary_and_strict_dkim"
+  },
+  {
+    "id": "T10_include_target_has_no_spf__v1",
+    "trap": "An include pointing at a domain without an SPF record is a permerror, and evaluation stops before the matching ip4.",
+    "dns": {
+      "firma.com": {
+        "TXT": [
+          "v=spf1 include:spf.old-provider.net ip4:203.0.113.25 -all"
+        ]
+      },
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=reject"
+        ]
+      }
+    },
+    "email": {
+      "ip": "203.0.113.25",
+      "helo": "mx2.firma.com",
+      "mail_from": "sales@firma.com",
+      "header_from": "sales@firma.com",
+      "dkim": [
+        {
+          "d": "firma.com",
+          "result": "pass"
+        }
+      ]
+    },
+    "expected": {
+      "spf": "permerror",
+      "dmarc": "pass",
+      "action": "accept"
+    },
+    "explanation": "Mechanisms are evaluated left to right. spf.old-provider.net has no SPF record, and an include whose target returns none is a permerror (RFC 7208 5.2), so ip4:203.0.113.25 is never reached. DKIM passes for firma.com and aligns, so DMARC passes and the message is accepted.",
+    "tier": "basic",
+    "variant_of": "T10_include_target_has_no_spf"
+  },
+  {
+    "id": "T10_include_target_has_no_spf__v2",
+    "trap": "An include pointing at a domain without an SPF record is a permerror, and evaluation stops before the matching ip4.",
+    "dns": {
+      "novatek.com": {
+        "TXT": [
+          "v=spf1 include:spf.legacymail.net ip4:192.0.2.25 -all"
+        ]
+      },
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=reject"
+        ]
+      }
+    },
+    "email": {
+      "ip": "192.0.2.25",
+      "helo": "mx2.novatek.com",
+      "mail_from": "sales@novatek.com",
+      "header_from": "sales@novatek.com",
+      "dkim": [
+        {
+          "d": "novatek.com",
+          "result": "pass"
+        }
+      ]
+    },
+    "expected": {
+      "spf": "permerror",
+      "dmarc": "pass",
+      "action": "accept"
+    },
+    "explanation": "Mechanisms are evaluated left to right. spf.legacymail.net has no SPF record, and an include whose target returns none is a permerror (RFC 7208 5.2), so ip4:192.0.2.25 is never reached. DKIM passes for novatek.com and aligns, so DMARC passes and the message is accepted.",
+    "tier": "basic",
+    "variant_of": "T10_include_target_has_no_spf"
+  },
+  {
+    "id": "H01_lookup_limit_hit_before_match__v1",
+    "tier": "hard",
+    "trap": "The matching vendor comes 11th in DNS-lookup order once nested includes, mx and redirect are counted.",
+    "dns": {
+      "mx.firma.com": {
+        "A": [
+          "203.0.113.10"
+        ]
+      },
+      "spf.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.esp-mailer.net include:_spf2.esp-mailer.net ~all"
+        ]
+      },
+      "_netblocks.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/28 ip4:203.0.113.96/28 -all"
+        ]
+      },
+      "mx1.invoice-saas.net": {
+        "A": [
+          "192.0.2.130"
+        ]
+      },
+      "_spf2.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.128/26 -all"
+        ]
+      },
+      "_spf1b.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.64/27 -all"
+        ]
+      },
+      "spf.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.crm-cloud.net a:relay.crm-cloud.net -all"
+        ]
+      },
+      "firma.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 mx include:spf.esp-mailer.net include:spf.crm-cloud.net include:spf.helpdesk-app.net include:spf.invoice-saas.net -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx.firma.com"
+          ]
+        ]
+      },
+      "spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.helpdesk-app.net"
+        ]
+      },
+      "spf.invoice-saas.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.invoice-saas.net"
+          ]
+        ]
+      },
+      "_spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.48/29 ?all"
+        ]
+      },
+      "relay.crm-cloud.net": {
+        "A": [
+          "203.0.113.120"
+        ]
+      },
+      "_spf1.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.0/26 include:_spf1b.esp-mailer.net -all"
+        ]
+      },
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=quarantine; rua=mailto:dmarc@firma.com"
+        ]
+      }
+    },
+    "email": {
+      "ip": "192.0.2.130",
+      "helo": "mx1.invoice-saas.net",
+      "mail_from": "invoices@firma.com",
+      "header_from": "invoices@firma.com",
+      "dkim": [
+        {
+          "d": "invoice-saas.net",
+          "result": "pass"
+        }
+      ]
+    },
+    "expected": {
+      "spf": "permerror",
+      "dmarc": "fail",
+      "action": "quarantine"
+    },
+    "explanation": "Lookups in evaluation order: mx (1); esp include, _spf1, _spf1b, _spf2 (2-5); crm include, _netblocks, a:relay (6-8); helpdesk include and its redirect (9-10). The invoice include would be the 11th lookup, so evaluation stops with permerror before reaching it. The only DKIM signature is from invoice-saas.net and does not align, so DMARC fails; p=quarantine.",
+    "variant_of": "H01_lookup_limit_hit_before_match"
+  },
+  {
+    "id": "H01_lookup_limit_hit_before_match__v2",
+    "tier": "hard",
+    "trap": "The matching vendor comes 11th in DNS-lookup order once nested includes, mx and redirect are counted.",
+    "dns": {
+      "novatek.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 mx include:spf.sendwave.net include:spf.salesbase.net include:spf.ticketly.net include:spf.billhub.net -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx.novatek.com"
+          ]
+        ]
+      },
+      "spf.salesbase.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.salesbase.net a:relay.salesbase.net -all"
+        ]
+      },
+      "mx1.billhub.net": {
+        "A": [
+          "198.51.100.130"
+        ]
+      },
+      "_netblocks.salesbase.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.64/28 ip4:192.0.2.96/28 -all"
+        ]
+      },
+      "spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.ticketly.net"
+        ]
+      },
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=quarantine; rua=mailto:dmarc@novatek.com"
+        ]
+      },
+      "mx.novatek.com": {
+        "A": [
+          "192.0.2.10"
+        ]
+      },
+      "relay.salesbase.net": {
+        "A": [
+          "192.0.2.120"
+        ]
+      },
+      "_spf1.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.0/26 include:_spf1b.sendwave.net -all"
+        ]
+      },
+      "_spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.48/29 ?all"
+        ]
+      },
+      "spf.sendwave.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.sendwave.net include:_spf2.sendwave.net ~all"
+        ]
+      },
+      "_spf1b.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/27 -all"
+        ]
+      },
+      "_spf2.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.128/26 -all"
+        ]
+      },
+      "spf.billhub.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.billhub.net"
+          ]
+        ]
+      }
+    },
+    "email": {
+      "ip": "198.51.100.130",
+      "helo": "mx1.billhub.net",
+      "mail_from": "invoices@novatek.com",
+      "header_from": "invoices@novatek.com",
+      "dkim": [
+        {
+          "d": "billhub.net",
+          "result": "pass"
+        }
+      ]
+    },
+    "expected": {
+      "spf": "permerror",
+      "dmarc": "fail",
+      "action": "quarantine"
+    },
+    "explanation": "Lookups in evaluation order: mx (1); esp include, _spf1, _spf1b, _spf2 (2-5); crm include, _netblocks, a:relay (6-8); helpdesk include and its redirect (9-10). The invoice include would be the 11th lookup, so evaluation stops with permerror before reaching it. The only DKIM signature is from billhub.net and does not align, so DMARC fails; p=quarantine.",
+    "variant_of": "H01_lookup_limit_hit_before_match"
+  },
+  {
+    "id": "H02_lookup_limit_not_reached__v1",
+    "tier": "hard",
+    "trap": "Twin of H01: same record, but the IP matches early, so the 10-lookup limit is never reached.",
+    "dns": {
+      "spf.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.esp-mailer.net include:_spf2.esp-mailer.net ~all"
+        ]
+      },
+      "mx.firma.com": {
+        "A": [
+          "203.0.113.10"
+        ]
+      },
+      "_spf1.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.0/26 include:_spf1b.esp-mailer.net -all"
+        ]
+      },
+      "_spf2.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.128/26 -all"
+        ]
+      },
+      "spf.invoice-saas.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.invoice-saas.net"
+          ]
+        ]
+      },
+      "_spf1b.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.64/27 -all"
+        ]
+      },
+      "_netblocks.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/28 ip4:203.0.113.96/28 -all"
+        ]
+      },
+      "relay.crm-cloud.net": {
+        "A": [
+          "203.0.113.120"
+        ]
+      },
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=quarantine; rua=mailto:dmarc@firma.com"
+        ]
+      },
+      "spf.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.crm-cloud.net a:relay.crm-cloud.net -all"
+        ]
+      },
+      "_spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.48/29 ?all"
+        ]
+      },
+      "firma.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 mx include:spf.esp-mailer.net include:spf.crm-cloud.net include:spf.helpdesk-app.net include:spf.invoice-saas.net -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx.firma.com"
+          ]
+        ]
+      },
+      "spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.helpdesk-app.net"
+        ]
+      },
+      "mx1.invoice-saas.net": {
+        "A": [
+          "192.0.2.130"
+        ]
+      }
+    },
+    "email": {
+      "ip": "198.51.100.70",
+      "helo": "o1.esp-mailer.net",
+      "mail_from": "bounce@firma.com",
+      "header_from": "news@firma.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "pass",
+      "action": "accept"
+    },
+    "explanation": "The limit applies during evaluation (RFC 7208 4.6.4), and evaluation stops at the first match. 198.51.100.70 is in 198.51.100.64/27 inside _spf1b, reached after 4 lookups, so SPF passes for firma.com, which aligns with the From domain.",
+    "variant_of": "H02_lookup_limit_not_reached"
+  },
+  {
+    "id": "H02_lookup_limit_not_reached__v2",
+    "tier": "hard",
+    "trap": "Twin of H01: same record, but the IP matches early, so the 10-lookup limit is never reached.",
+    "dns": {
+      "_netblocks.salesbase.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.64/28 ip4:192.0.2.96/28 -all"
+        ]
+      },
+      "_spf1.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.0/26 include:_spf1b.sendwave.net -all"
+        ]
+      },
+      "spf.billhub.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.billhub.net"
+          ]
+        ]
+      },
+      "_spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.48/29 ?all"
+        ]
+      },
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=quarantine; rua=mailto:dmarc@novatek.com"
+        ]
+      },
+      "novatek.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 mx include:spf.sendwave.net include:spf.salesbase.net include:spf.ticketly.net include:spf.billhub.net -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx.novatek.com"
+          ]
+        ]
+      },
+      "relay.salesbase.net": {
+        "A": [
+          "192.0.2.120"
+        ]
+      },
+      "spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.ticketly.net"
+        ]
+      },
+      "_spf1b.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/27 -all"
+        ]
+      },
+      "mx1.billhub.net": {
+        "A": [
+          "198.51.100.130"
+        ]
+      },
+      "spf.sendwave.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.sendwave.net include:_spf2.sendwave.net ~all"
+        ]
+      },
+      "mx.novatek.com": {
+        "A": [
+          "192.0.2.10"
+        ]
+      },
+      "spf.salesbase.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.salesbase.net a:relay.salesbase.net -all"
+        ]
+      },
+      "_spf2.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.128/26 -all"
+        ]
+      }
+    },
+    "email": {
+      "ip": "203.0.113.70",
+      "helo": "o1.sendwave.net",
+      "mail_from": "bounce@novatek.com",
+      "header_from": "news@novatek.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "pass",
+      "action": "accept"
+    },
+    "explanation": "The limit applies during evaluation (RFC 7208 4.6.4), and evaluation stops at the first match. 203.0.113.70 is in 203.0.113.64/27 inside _spf1b, reached after 4 lookups, so SPF passes for novatek.com, which aligns with the From domain.",
+    "variant_of": "H02_lookup_limit_not_reached"
+  },
+  {
+    "id": "H03_redirect_neutral_inside_include_and_sp__v1",
+    "tier": "hard",
+    "trap": "The helpdesk include ends in a redirect whose record returns neutral, which is not a match; the subdomain falls under sp=, and the parent-domain DKIM signature does not align under adkim=s.",
+    "dns": {
+      "spf.invoice-saas.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.invoice-saas.net"
+          ]
+        ]
+      },
+      "_spf2.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.128/26 -all"
+        ]
+      },
+      "_spf1.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.0/26 include:_spf1b.esp-mailer.net -all"
+        ]
+      },
+      "_spf1b.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.64/27 -all"
+        ]
+      },
+      "spf.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.esp-mailer.net include:_spf2.esp-mailer.net ~all"
+        ]
+      },
+      "_netblocks.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/28 ip4:203.0.113.96/28 -all"
+        ]
+      },
+      "spf.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.crm-cloud.net a:relay.crm-cloud.net -all"
+        ]
+      },
+      "relay.crm-cloud.net": {
+        "A": [
+          "203.0.113.120"
+        ]
+      },
+      "mx1.invoice-saas.net": {
+        "A": [
+          "192.0.2.130"
+        ]
+      },
+      "_spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.48/29 ?all"
+        ]
+      },
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=reject; sp=quarantine; adkim=s"
+        ]
+      },
+      "spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.helpdesk-app.net"
+        ]
+      },
+      "support.firma.com": {
+        "TXT": [
+          "v=spf1 include:spf.helpdesk-app.net -all"
+        ]
+      }
+    },
+    "email": {
+      "ip": "192.0.2.60",
+      "helo": "out.helpdesk-app.net",
+      "mail_from": "bounce@support.firma.com",
+      "header_from": "help@support.firma.com",
+      "dkim": [
+        {
+          "d": "firma.com",
+          "result": "pass"
+        }
+      ]
+    },
+    "expected": {
+      "spf": "fail",
+      "dmarc": "fail",
+      "action": "quarantine"
+    },
+    "explanation": "192.0.2.60 is outside 192.0.2.48/29, so the redirected record ends in ?all (neutral). An include only matches on pass, so evaluation continues to -all: SPF fail. There is no _dmarc.support.firma.com, so the firma.com record applies with sp=quarantine. DKIM d=firma.com is not an exact match for support.firma.com under adkim=s. DMARC fails; quarantine.",
+    "variant_of": "H03_redirect_neutral_inside_include_and_sp"
+  },
+  {
+    "id": "H03_redirect_neutral_inside_include_and_sp__v2",
+    "tier": "hard",
+    "trap": "The helpdesk include ends in a redirect whose record returns neutral, which is not a match; the subdomain falls under sp=, and the parent-domain DKIM signature does not align under adkim=s.",
+    "dns": {
+      "spf.billhub.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.billhub.net"
+          ]
+        ]
+      },
+      "relay.salesbase.net": {
+        "A": [
+          "192.0.2.120"
+        ]
+      },
+      "_spf1b.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/27 -all"
+        ]
+      },
+      "spf.sendwave.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.sendwave.net include:_spf2.sendwave.net ~all"
+        ]
+      },
+      "_netblocks.salesbase.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.64/28 ip4:192.0.2.96/28 -all"
+        ]
+      },
+      "_spf2.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.128/26 -all"
+        ]
+      },
+      "support.novatek.com": {
+        "TXT": [
+          "v=spf1 include:spf.ticketly.net -all"
+        ]
+      },
+      "mx1.billhub.net": {
+        "A": [
+          "198.51.100.130"
+        ]
+      },
+      "spf.salesbase.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.salesbase.net a:relay.salesbase.net -all"
+        ]
+      },
+      "_spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.48/29 ?all"
+        ]
+      },
+      "spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.ticketly.net"
+        ]
+      },
+      "_spf1.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.0/26 include:_spf1b.sendwave.net -all"
+        ]
+      },
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=reject; sp=quarantine; adkim=s"
+        ]
+      }
+    },
+    "email": {
+      "ip": "198.51.100.60",
+      "helo": "out.ticketly.net",
+      "mail_from": "bounce@support.novatek.com",
+      "header_from": "help@support.novatek.com",
+      "dkim": [
+        {
+          "d": "novatek.com",
+          "result": "pass"
+        }
+      ]
+    },
+    "expected": {
+      "spf": "fail",
+      "dmarc": "fail",
+      "action": "quarantine"
+    },
+    "explanation": "198.51.100.60 is outside 198.51.100.48/29, so the redirected record ends in ?all (neutral). An include only matches on pass, so evaluation continues to -all: SPF fail. There is no _dmarc.support.novatek.com, so the novatek.com record applies with sp=quarantine. DKIM d=novatek.com is not an exact match for support.novatek.com under adkim=s. DMARC fails; quarantine.",
+    "variant_of": "H03_redirect_neutral_inside_include_and_sp"
+  },
+  {
+    "id": "H04_a_mechanism_with_cidr__v1",
+    "tier": "hard",
+    "trap": "a:host/28 authorizes the whole /28 around the host's address, not only the address itself.",
+    "dns": {
+      "firma.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 a:smtp.firma.com/28 include:spf.esp-mailer.net -all"
+        ]
+      },
+      "spf.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.crm-cloud.net a:relay.crm-cloud.net -all"
+        ]
+      },
+      "_spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.48/29 ?all"
+        ]
+      },
+      "mx1.invoice-saas.net": {
+        "A": [
+          "192.0.2.130"
+        ]
+      },
+      "smtp.firma.com": {
+        "A": [
+          "203.0.113.33"
+        ]
+      },
+      "spf.invoice-saas.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.invoice-saas.net"
+          ]
+        ]
+      },
+      "spf.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.esp-mailer.net include:_spf2.esp-mailer.net ~all"
+        ]
+      },
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=reject; aspf=s"
+        ]
+      },
+      "_spf1b.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.64/27 -all"
+        ]
+      },
+      "relay.crm-cloud.net": {
+        "A": [
+          "203.0.113.120"
+        ]
+      },
+      "_spf2.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.128/26 -all"
+        ]
+      },
+      "_spf1.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.0/26 include:_spf1b.esp-mailer.net -all"
+        ]
+      },
+      "_netblocks.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/28 ip4:203.0.113.96/28 -all"
+        ]
+      },
+      "spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.helpdesk-app.net"
+        ]
+      }
+    },
+    "email": {
+      "ip": "203.0.113.44",
+      "helo": "app7.firma.com",
+      "mail_from": "noreply@firma.com",
+      "header_from": "noreply@firma.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "pass",
+      "action": "accept"
+    },
+    "explanation": "smtp.firma.com resolves to 203.0.113.33; with the /28 prefix the a mechanism matches 203.0.113.32-47, which includes .44. SPF passes for firma.com, an exact match with the From domain, so strict alignment holds and DMARC passes.",
+    "variant_of": "H04_a_mechanism_with_cidr"
+  },
+  {
+    "id": "H04_a_mechanism_with_cidr__v2",
+    "tier": "hard",
+    "trap": "a:host/28 authorizes the whole /28 around the host's address, not only the address itself.",
+    "dns": {
+      "spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.ticketly.net"
+        ]
+      },
+      "mx1.billhub.net": {
+        "A": [
+          "198.51.100.130"
+        ]
+      },
+      "_spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.48/29 ?all"
+        ]
+      },
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=reject; aspf=s"
+        ]
+      },
+      "_spf1b.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/27 -all"
+        ]
+      },
+      "relay.salesbase.net": {
+        "A": [
+          "192.0.2.120"
+        ]
+      },
+      "_netblocks.salesbase.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.64/28 ip4:192.0.2.96/28 -all"
+        ]
+      },
+      "spf.salesbase.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.salesbase.net a:relay.salesbase.net -all"
+        ]
+      },
+      "spf.sendwave.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.sendwave.net include:_spf2.sendwave.net ~all"
+        ]
+      },
+      "_spf1.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.0/26 include:_spf1b.sendwave.net -all"
+        ]
+      },
+      "novatek.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 a:smtp.novatek.com/28 include:spf.sendwave.net -all"
+        ]
+      },
+      "_spf2.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.128/26 -all"
+        ]
+      },
+      "smtp.novatek.com": {
+        "A": [
+          "192.0.2.33"
+        ]
+      },
+      "spf.billhub.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.billhub.net"
+          ]
+        ]
+      }
+    },
+    "email": {
+      "ip": "192.0.2.44",
+      "helo": "app7.novatek.com",
+      "mail_from": "noreply@novatek.com",
+      "header_from": "noreply@novatek.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "pass",
+      "action": "accept"
+    },
+    "explanation": "smtp.novatek.com resolves to 192.0.2.33; with the /28 prefix the a mechanism matches 192.0.2.32-47, which includes .44. SPF passes for novatek.com, an exact match with the From domain, so strict alignment holds and DMARC passes.",
+    "variant_of": "H04_a_mechanism_with_cidr"
+  },
+  {
+    "id": "H05_two_dmarc_records__v1",
+    "tier": "hard",
+    "trap": "Two DMARC records on the same name: DMARC is not applied at all (no fallback, no picking the strictest).",
+    "dns": {
+      "relay.crm-cloud.net": {
+        "A": [
+          "203.0.113.120"
+        ]
+      },
+      "_netblocks.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/28 ip4:203.0.113.96/28 -all"
+        ]
+      },
+      "spf.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.esp-mailer.net include:_spf2.esp-mailer.net ~all"
+        ]
+      },
+      "_spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.48/29 ?all"
+        ]
+      },
+      "_spf1.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.0/26 include:_spf1b.esp-mailer.net -all"
+        ]
+      },
+      "spf.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.crm-cloud.net a:relay.crm-cloud.net -all"
+        ]
+      },
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=reject; rua=mailto:dmarc@firma.com",
+          "v=DMARC1; p=none; rua=mailto:reports@dmarc-vendor.net"
+        ]
+      },
+      "_spf2.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.128/26 -all"
+        ]
+      },
+      "_spf1b.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.64/27 -all"
+        ]
+      },
+      "spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.helpdesk-app.net"
+        ]
+      },
+      "firma.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 include:spf.crm-cloud.net -all"
+        ]
+      },
+      "spf.invoice-saas.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.invoice-saas.net"
+          ]
+        ]
+      },
+      "mx1.invoice-saas.net": {
+        "A": [
+          "192.0.2.130"
+        ]
+      }
+    },
+    "email": {
+      "ip": "192.0.2.200",
+      "helo": "bulk.unknown-host.net",
+      "mail_from": "ceo@firma.com",
+      "header_from": "ceo@firma.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "fail",
+      "dmarc": "none",
+      "action": "accept"
+    },
+    "explanation": "192.0.2.200 matches nothing in the CRM chain, so SPF fails. _dmarc.firma.com returns two DMARC records; per RFC 7489 6.6.3 policy discovery terminates and DMARC is not applied, so there is no DMARC result and the receiver does not act on either policy.",
+    "variant_of": "H05_two_dmarc_records"
+  },
+  {
+    "id": "H05_two_dmarc_records__v2",
+    "tier": "hard",
+    "trap": "Two DMARC records on the same name: DMARC is not applied at all (no fallback, no picking the strictest).",
+    "dns": {
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=reject; rua=mailto:dmarc@novatek.com",
+          "v=DMARC1; p=none; rua=mailto:reports@reportly.net"
+        ]
+      },
+      "spf.sendwave.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.sendwave.net include:_spf2.sendwave.net ~all"
+        ]
+      },
+      "spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.ticketly.net"
+        ]
+      },
+      "_netblocks.salesbase.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.64/28 ip4:192.0.2.96/28 -all"
+        ]
+      },
+      "_spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.48/29 ?all"
+        ]
+      },
+      "_spf1.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.0/26 include:_spf1b.sendwave.net -all"
+        ]
+      },
+      "_spf2.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.128/26 -all"
+        ]
+      },
+      "relay.salesbase.net": {
+        "A": [
+          "192.0.2.120"
+        ]
+      },
+      "spf.salesbase.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.salesbase.net a:relay.salesbase.net -all"
+        ]
+      },
+      "spf.billhub.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.billhub.net"
+          ]
+        ]
+      },
+      "novatek.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 include:spf.salesbase.net -all"
+        ]
+      },
+      "_spf1b.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/27 -all"
+        ]
+      },
+      "mx1.billhub.net": {
+        "A": [
+          "198.51.100.130"
+        ]
+      }
+    },
+    "email": {
+      "ip": "198.51.100.200",
+      "helo": "bulk.randomhost.net",
+      "mail_from": "ceo@novatek.com",
+      "header_from": "ceo@novatek.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "fail",
+      "dmarc": "none",
+      "action": "accept"
+    },
+    "explanation": "198.51.100.200 matches nothing in the CRM chain, so SPF fails. _dmarc.novatek.com returns two DMARC records; per RFC 7489 6.6.3 policy discovery terminates and DMARC is not applied, so there is no DMARC result and the receiver does not act on either policy.",
+    "variant_of": "H05_two_dmarc_records"
+  },
+  {
+    "id": "H06_no_walk_to_intermediate_domain__v1",
+    "tier": "hard",
+    "trap": "RFC 7489 checks only the exact From domain and the organizational domain; a record on the intermediate eu.firma.com is ignored.",
+    "dns": {
+      "spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.helpdesk-app.net"
+        ]
+      },
+      "spf.invoice-saas.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.invoice-saas.net"
+          ]
+        ]
+      },
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=reject; sp=none"
+        ]
+      },
+      "firma.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx.firma.com"
+          ]
+        ]
+      },
+      "_spf1b.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.64/27 -all"
+        ]
+      },
+      "_spf2.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.128/26 -all"
+        ]
+      },
+      "spf.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.crm-cloud.net a:relay.crm-cloud.net -all"
+        ]
+      },
+      "_spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.48/29 ?all"
+        ]
+      },
+      "_dmarc.eu.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=quarantine"
+        ]
+      },
+      "mx1.invoice-saas.net": {
+        "A": [
+          "192.0.2.130"
+        ]
+      },
+      "_netblocks.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/28 ip4:203.0.113.96/28 -all"
+        ]
+      },
+      "spf.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.esp-mailer.net include:_spf2.esp-mailer.net ~all"
+        ]
+      },
+      "mx.firma.com": {
+        "A": [
+          "203.0.113.10"
+        ]
+      },
+      "relay.crm-cloud.net": {
+        "A": [
+          "203.0.113.120"
+        ]
+      },
+      "_spf1.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.0/26 include:_spf1b.esp-mailer.net -all"
+        ]
+      }
+    },
+    "email": {
+      "ip": "192.0.2.77",
+      "helo": "mailer.unknown-host.net",
+      "mail_from": "alerts@mail.eu.firma.com",
+      "header_from": "alerts@mail.eu.firma.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "none",
+      "dmarc": "fail",
+      "action": "accept"
+    },
+    "explanation": "mail.eu.firma.com has no SPF record: SPF none. There is no _dmarc.mail.eu.firma.com, so the receiver goes straight to the organizational domain firma.com (RFC 7489 does not check eu.firma.com). For a subdomain sp=none applies: DMARC fails, accepted.",
+    "variant_of": "H06_no_walk_to_intermediate_domain"
+  },
+  {
+    "id": "H06_no_walk_to_intermediate_domain__v2",
+    "tier": "hard",
+    "trap": "RFC 7489 checks only the exact From domain and the organizational domain; a record on the intermediate eu.novatek.com is ignored.",
+    "dns": {
+      "spf.sendwave.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.sendwave.net include:_spf2.sendwave.net ~all"
+        ]
+      },
+      "_netblocks.salesbase.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.64/28 ip4:192.0.2.96/28 -all"
+        ]
+      },
+      "_dmarc.eu.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=quarantine"
+        ]
+      },
+      "_spf2.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.128/26 -all"
+        ]
+      },
+      "novatek.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx.novatek.com"
+          ]
+        ]
+      },
+      "relay.salesbase.net": {
+        "A": [
+          "192.0.2.120"
+        ]
+      },
+      "spf.salesbase.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.salesbase.net a:relay.salesbase.net -all"
+        ]
+      },
+      "_spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.48/29 ?all"
+        ]
+      },
+      "_spf1b.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/27 -all"
+        ]
+      },
+      "mx1.billhub.net": {
+        "A": [
+          "198.51.100.130"
+        ]
+      },
+      "spf.billhub.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.billhub.net"
+          ]
+        ]
+      },
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=reject; sp=none"
+        ]
+      },
+      "spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.ticketly.net"
+        ]
+      },
+      "_spf1.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.0/26 include:_spf1b.sendwave.net -all"
+        ]
+      },
+      "mx.novatek.com": {
+        "A": [
+          "192.0.2.10"
+        ]
+      }
+    },
+    "email": {
+      "ip": "198.51.100.77",
+      "helo": "mailer.randomhost.net",
+      "mail_from": "alerts@mail.eu.novatek.com",
+      "header_from": "alerts@mail.eu.novatek.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "none",
+      "dmarc": "fail",
+      "action": "accept"
+    },
+    "explanation": "mail.eu.novatek.com has no SPF record: SPF none. There is no _dmarc.mail.eu.novatek.com, so the receiver goes straight to the organizational domain novatek.com (RFC 7489 does not check eu.novatek.com). For a subdomain sp=none applies: DMARC fails, accepted.",
+    "variant_of": "H06_no_walk_to_intermediate_domain"
+  },
+  {
+    "id": "H07_multiple_dkim_strict__v1",
+    "tier": "hard",
+    "trap": "Three DKIM signatures: the aligned-looking one failed, the passing subdomain one is not aligned under adkim=s, the third is the ESP's.",
+    "dns": {
+      "spf.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.crm-cloud.net a:relay.crm-cloud.net -all"
+        ]
+      },
+      "esp-mailer.net": {
+        "TXT": [
+          "v=spf1 include:spf.esp-mailer.net -all"
+        ]
+      },
+      "_spf1b.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.64/27 -all"
+        ]
+      },
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=reject; adkim=s"
+        ]
+      },
+      "_netblocks.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/28 ip4:203.0.113.96/28 -all"
+        ]
+      },
+      "firma.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 include:spf.esp-mailer.net -all"
+        ]
+      },
+      "spf.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.esp-mailer.net include:_spf2.esp-mailer.net ~all"
+        ]
+      },
+      "relay.crm-cloud.net": {
+        "A": [
+          "203.0.113.120"
+        ]
+      },
+      "_spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.48/29 ?all"
+        ]
+      },
+      "_spf1.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.0/26 include:_spf1b.esp-mailer.net -all"
+        ]
+      },
+      "mx1.invoice-saas.net": {
+        "A": [
+          "192.0.2.130"
+        ]
+      },
+      "_spf2.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.128/26 -all"
+        ]
+      },
+      "spf.invoice-saas.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.invoice-saas.net"
+          ]
+        ]
+      },
+      "spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.helpdesk-app.net"
+        ]
+      }
+    },
+    "email": {
+      "ip": "198.51.100.140",
+      "helo": "o9.esp-mailer.net",
+      "mail_from": "bounce-77@esp-mailer.net",
+      "header_from": "news@firma.com",
+      "dkim": [
+        {
+          "d": "esp-mailer.net",
+          "result": "pass"
+        },
+        {
+          "d": "firma.com",
+          "result": "fail"
+        },
+        {
+          "d": "news.firma.com",
+          "result": "pass"
+        }
+      ]
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "fail",
+      "action": "reject"
+    },
+    "explanation": "SPF is checked for esp-mailer.net (the MAIL FROM domain): 198.51.100.140 is in _spf2's 198.51.100.128/26, so pass, but esp-mailer.net does not align with firma.com. DKIM: the firma.com signature failed, news.firma.com passed but adkim=s needs an exact match, esp-mailer.net is unrelated. No aligned pass: DMARC fails, reject.",
+    "variant_of": "H07_multiple_dkim_strict"
+  },
+  {
+    "id": "H07_multiple_dkim_strict__v2",
+    "tier": "hard",
+    "trap": "Three DKIM signatures: the aligned-looking one failed, the passing subdomain one is not aligned under adkim=s, the third is the ESP's.",
+    "dns": {
+      "sendwave.net": {
+        "TXT": [
+          "v=spf1 include:spf.sendwave.net -all"
+        ]
+      },
+      "spf.billhub.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.billhub.net"
+          ]
+        ]
+      },
+      "_spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.48/29 ?all"
+        ]
+      },
+      "relay.salesbase.net": {
+        "A": [
+          "192.0.2.120"
+        ]
+      },
+      "_spf1.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.0/26 include:_spf1b.sendwave.net -all"
+        ]
+      },
+      "spf.salesbase.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.salesbase.net a:relay.salesbase.net -all"
+        ]
+      },
+      "_netblocks.salesbase.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.64/28 ip4:192.0.2.96/28 -all"
+        ]
+      },
+      "_spf1b.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/27 -all"
+        ]
+      },
+      "spf.sendwave.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.sendwave.net include:_spf2.sendwave.net ~all"
+        ]
+      },
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=reject; adkim=s"
+        ]
+      },
+      "_spf2.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.128/26 -all"
+        ]
+      },
+      "mx1.billhub.net": {
+        "A": [
+          "198.51.100.130"
+        ]
+      },
+      "novatek.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 include:spf.sendwave.net -all"
+        ]
+      },
+      "spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.ticketly.net"
+        ]
+      }
+    },
+    "email": {
+      "ip": "203.0.113.140",
+      "helo": "o9.sendwave.net",
+      "mail_from": "bounce-77@sendwave.net",
+      "header_from": "news@novatek.com",
+      "dkim": [
+        {
+          "d": "sendwave.net",
+          "result": "pass"
+        },
+        {
+          "d": "novatek.com",
+          "result": "fail"
+        },
+        {
+          "d": "news.novatek.com",
+          "result": "pass"
+        }
+      ]
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "fail",
+      "action": "reject"
+    },
+    "explanation": "SPF is checked for sendwave.net (the MAIL FROM domain): 203.0.113.140 is in _spf2's 203.0.113.128/26, so pass, but sendwave.net does not align with novatek.com. DKIM: the novatek.com signature failed, news.novatek.com passed but adkim=s needs an exact match, sendwave.net is unrelated. No aligned pass: DMARC fails, reject.",
+    "variant_of": "H07_multiple_dkim_strict"
+  },
+  {
+    "id": "H08_ipv6_sender_via_a_mechanism__v1",
+    "tier": "hard",
+    "trap": "For an IPv6 client the a mechanism compares against the host's AAAA records; the ip4 ranges are irrelevant.",
+    "dns": {
+      "spf.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.esp-mailer.net include:_spf2.esp-mailer.net ~all"
+        ]
+      },
+      "mail.firma.com": {
+        "A": [
+          "203.0.113.25"
+        ],
+        "AAAA": [
+          "2001:db8:1200::25"
+        ]
+      },
+      "_spf2.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.128/26 -all"
+        ]
+      },
+      "_netblocks.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/28 ip4:203.0.113.96/28 -all"
+        ]
+      },
+      "spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.helpdesk-app.net"
+        ]
+      },
+      "mx1.invoice-saas.net": {
+        "A": [
+          "192.0.2.130"
+        ]
+      },
+      "_spf1b.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.64/27 -all"
+        ]
+      },
+      "spf.invoice-saas.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.invoice-saas.net"
+          ]
+        ]
+      },
+      "_spf1.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.0/26 include:_spf1b.esp-mailer.net -all"
+        ]
+      },
+      "firma.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 ip4:203.0.113.0/24 a:mail.firma.com -all"
+        ]
+      },
+      "_spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.48/29 ?all"
+        ]
+      },
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=reject"
+        ]
+      },
+      "spf.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.crm-cloud.net a:relay.crm-cloud.net -all"
+        ]
+      },
+      "relay.crm-cloud.net": {
+        "A": [
+          "203.0.113.120"
+        ]
+      }
+    },
+    "email": {
+      "ip": "2001:db8:1200::25",
+      "helo": "mail.firma.com",
+      "mail_from": "it@firma.com",
+      "header_from": "it@firma.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "pass",
+      "action": "accept"
+    },
+    "explanation": "The client is IPv6, so ip4 cannot match and a:mail.firma.com looks up AAAA, which equals the client address: SPF pass, aligned with firma.com, DMARC pass.",
+    "variant_of": "H08_ipv6_sender_via_a_mechanism"
+  },
+  {
+    "id": "H08_ipv6_sender_via_a_mechanism__v2",
+    "tier": "hard",
+    "trap": "For an IPv6 client the a mechanism compares against the host's AAAA records; the ip4 ranges are irrelevant.",
+    "dns": {
+      "novatek.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 ip4:192.0.2.0/24 a:mail.novatek.com -all"
+        ]
+      },
+      "_spf1.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.0/26 include:_spf1b.sendwave.net -all"
+        ]
+      },
+      "_spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.48/29 ?all"
+        ]
+      },
+      "spf.sendwave.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.sendwave.net include:_spf2.sendwave.net ~all"
+        ]
+      },
+      "spf.billhub.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.billhub.net"
+          ]
+        ]
+      },
+      "_spf2.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.128/26 -all"
+        ]
+      },
+      "mx1.billhub.net": {
+        "A": [
+          "198.51.100.130"
+        ]
+      },
+      "_netblocks.salesbase.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.64/28 ip4:192.0.2.96/28 -all"
+        ]
+      },
+      "_spf1b.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/27 -all"
+        ]
+      },
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=reject"
+        ]
+      },
+      "spf.salesbase.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.salesbase.net a:relay.salesbase.net -all"
+        ]
+      },
+      "relay.salesbase.net": {
+        "A": [
+          "192.0.2.120"
+        ]
+      },
+      "mail.novatek.com": {
+        "A": [
+          "192.0.2.25"
+        ],
+        "AAAA": [
+          "2001:db8:1200::25"
+        ]
+      },
+      "spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.ticketly.net"
+        ]
+      }
+    },
+    "email": {
+      "ip": "2001:db8:1200::25",
+      "helo": "mail.novatek.com",
+      "mail_from": "it@novatek.com",
+      "header_from": "it@novatek.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "pass",
+      "action": "accept"
+    },
+    "explanation": "The client is IPv6, so ip4 cannot match and a:mail.novatek.com looks up AAAA, which equals the client address: SPF pass, aligned with novatek.com, DMARC pass.",
+    "variant_of": "H08_ipv6_sender_via_a_mechanism"
+  },
+  {
+    "id": "H09_void_lookups_never_reached__v1",
+    "tier": "hard",
+    "trap": "Twin of the void-lookup rule: three dead a: hosts would exceed the void limit, but the IP matches before any of them is queried.",
+    "dns": {
+      "relay.crm-cloud.net": {
+        "A": [
+          "203.0.113.120"
+        ]
+      },
+      "spf.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.crm-cloud.net a:relay.crm-cloud.net -all"
+        ]
+      },
+      "spf.invoice-saas.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.invoice-saas.net"
+          ]
+        ]
+      },
+      "_spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.48/29 ?all"
+        ]
+      },
+      "mx1.invoice-saas.net": {
+        "A": [
+          "192.0.2.130"
+        ]
+      },
+      "_spf1b.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.64/27 -all"
+        ]
+      },
+      "_netblocks.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/28 ip4:203.0.113.96/28 -all"
+        ]
+      },
+      "spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.helpdesk-app.net"
+        ]
+      },
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=reject"
+        ]
+      },
+      "spf.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.esp-mailer.net include:_spf2.esp-mailer.net ~all"
+        ]
+      },
+      "firma.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 include:spf.esp-mailer.net a:legacy1.firma.com a:legacy2.firma.com a:legacy3.firma.com -all"
+        ]
+      },
+      "_spf2.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.128/26 -all"
+        ]
+      },
+      "_spf1.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.0/26 include:_spf1b.esp-mailer.net -all"
+        ]
+      }
+    },
+    "email": {
+      "ip": "198.51.100.10",
+      "helo": "o2.esp-mailer.net",
+      "mail_from": "bounce@firma.com",
+      "header_from": "news@firma.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "pass",
+      "action": "accept"
+    },
+    "explanation": "198.51.100.10 is in _spf1's 198.51.100.0/26, so the first include matches and evaluation stops; the legacy hosts are never looked up. SPF pass for firma.com, relaxed alignment, DMARC pass.",
+    "variant_of": "H09_void_lookups_never_reached"
+  },
+  {
+    "id": "H09_void_lookups_never_reached__v2",
+    "tier": "hard",
+    "trap": "Twin of the void-lookup rule: three dead a: hosts would exceed the void limit, but the IP matches before any of them is queried.",
+    "dns": {
+      "relay.salesbase.net": {
+        "A": [
+          "192.0.2.120"
+        ]
+      },
+      "spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.ticketly.net"
+        ]
+      },
+      "novatek.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 include:spf.sendwave.net a:legacy1.novatek.com a:legacy2.novatek.com a:legacy3.novatek.com -all"
+        ]
+      },
+      "_spf1.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.0/26 include:_spf1b.sendwave.net -all"
+        ]
+      },
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=reject"
+        ]
+      },
+      "spf.salesbase.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.salesbase.net a:relay.salesbase.net -all"
+        ]
+      },
+      "spf.sendwave.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.sendwave.net include:_spf2.sendwave.net ~all"
+        ]
+      },
+      "_spf2.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.128/26 -all"
+        ]
+      },
+      "mx1.billhub.net": {
+        "A": [
+          "198.51.100.130"
+        ]
+      },
+      "spf.billhub.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.billhub.net"
+          ]
+        ]
+      },
+      "_spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.48/29 ?all"
+        ]
+      },
+      "_netblocks.salesbase.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.64/28 ip4:192.0.2.96/28 -all"
+        ]
+      },
+      "_spf1b.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/27 -all"
+        ]
+      }
+    },
+    "email": {
+      "ip": "203.0.113.10",
+      "helo": "o2.sendwave.net",
+      "mail_from": "bounce@novatek.com",
+      "header_from": "news@novatek.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "pass",
+      "action": "accept"
+    },
+    "explanation": "203.0.113.10 is in _spf1's 203.0.113.0/26, so the first include matches and evaluation stops; the legacy hosts are never looked up. SPF pass for novatek.com, relaxed alignment, DMARC pass.",
+    "variant_of": "H09_void_lookups_never_reached"
+  },
+  {
+    "id": "H10_exactly_ten_lookups__v1",
+    "tier": "hard",
+    "trap": "Ten lookups is allowed: the match happens on the 10th DNS-querying term.",
+    "dns": {
+      "spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.helpdesk-app.net"
+        ]
+      },
+      "_netblocks.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/28 ip4:203.0.113.96/28 -all"
+        ]
+      },
+      "_dmarc.firma.com": {
+        "TXT": [
+          "v=DMARC1; p=reject"
+        ]
+      },
+      "relay.crm-cloud.net": {
+        "A": [
+          "203.0.113.120"
+        ]
+      },
+      "firma.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 mx include:spf.esp-mailer.net include:spf.helpdesk-app.net include:spf.crm-cloud.net include:spf.invoice-saas.net -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx.firma.com"
+          ]
+        ]
+      },
+      "_spf2.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.128/26 -all"
+        ]
+      },
+      "spf.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.esp-mailer.net include:_spf2.esp-mailer.net ~all"
+        ]
+      },
+      "mx.firma.com": {
+        "A": [
+          "203.0.113.10"
+        ]
+      },
+      "_spf1.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.0/26 include:_spf1b.esp-mailer.net -all"
+        ]
+      },
+      "_spf1b.esp-mailer.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.64/27 -all"
+        ]
+      },
+      "_spf.helpdesk-app.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.48/29 ?all"
+        ]
+      },
+      "mx1.invoice-saas.net": {
+        "A": [
+          "192.0.2.130"
+        ]
+      },
+      "spf.crm-cloud.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.crm-cloud.net a:relay.crm-cloud.net -all"
+        ]
+      },
+      "spf.invoice-saas.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.invoice-saas.net"
+          ]
+        ]
+      }
+    },
+    "email": {
+      "ip": "203.0.113.120",
+      "helo": "relay.crm-cloud.net",
+      "mail_from": "crm@firma.com",
+      "header_from": "sales@firma.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "pass",
+      "action": "accept"
+    },
+    "explanation": "mx (1); esp chain (2-5); helpdesk include and redirect (6-7); crm include (8), _netblocks (9), a:relay.crm-cloud.net (10) matches 203.0.113.120. The limit is exceeded only by an 11th lookup, which never happens. SPF pass, aligned, DMARC pass.",
+    "variant_of": "H10_exactly_ten_lookups"
+  },
+  {
+    "id": "H10_exactly_ten_lookups__v2",
+    "tier": "hard",
+    "trap": "Ten lookups is allowed: the match happens on the 10th DNS-querying term.",
+    "dns": {
+      "_spf2.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.128/26 -all"
+        ]
+      },
+      "spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 redirect=_spf.ticketly.net"
+        ]
+      },
+      "spf.billhub.net": {
+        "TXT": [
+          "v=spf1 mx -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx1.billhub.net"
+          ]
+        ]
+      },
+      "relay.salesbase.net": {
+        "A": [
+          "192.0.2.120"
+        ]
+      },
+      "spf.sendwave.net": {
+        "TXT": [
+          "v=spf1 include:_spf1.sendwave.net include:_spf2.sendwave.net ~all"
+        ]
+      },
+      "spf.salesbase.net": {
+        "TXT": [
+          "v=spf1 include:_netblocks.salesbase.net a:relay.salesbase.net -all"
+        ]
+      },
+      "mx1.billhub.net": {
+        "A": [
+          "198.51.100.130"
+        ]
+      },
+      "_dmarc.novatek.com": {
+        "TXT": [
+          "v=DMARC1; p=reject"
+        ]
+      },
+      "_spf.ticketly.net": {
+        "TXT": [
+          "v=spf1 ip4:198.51.100.48/29 ?all"
+        ]
+      },
+      "_spf1.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.0/26 include:_spf1b.sendwave.net -all"
+        ]
+      },
+      "_spf1b.sendwave.net": {
+        "TXT": [
+          "v=spf1 ip4:203.0.113.64/27 -all"
+        ]
+      },
+      "novatek.com": {
+        "TXT": [
+          "site-verification=4f9a1c2e7b",
+          "MS=ms48213377",
+          "v=spf1 mx include:spf.sendwave.net include:spf.ticketly.net include:spf.salesbase.net include:spf.billhub.net -all"
+        ],
+        "MX": [
+          [
+            10,
+            "mx.novatek.com"
+          ]
+        ]
+      },
+      "_netblocks.salesbase.net": {
+        "TXT": [
+          "v=spf1 ip4:192.0.2.64/28 ip4:192.0.2.96/28 -all"
+        ]
+      },
+      "mx.novatek.com": {
+        "A": [
+          "192.0.2.10"
+        ]
+      }
+    },
+    "email": {
+      "ip": "192.0.2.120",
+      "helo": "relay.salesbase.net",
+      "mail_from": "crm@novatek.com",
+      "header_from": "sales@novatek.com",
+      "dkim": []
+    },
+    "expected": {
+      "spf": "pass",
+      "dmarc": "pass",
+      "action": "accept"
+    },
+    "explanation": "mx (1); esp chain (2-5); helpdesk include and redirect (6-7); crm include (8), _netblocks (9), a:relay.salesbase.net (10) matches 192.0.2.120. The limit is exceeded only by an 11th lookup, which never happens. SPF pass, aligned, DMARC pass.",
+    "variant_of": "H10_exactly_ten_lookups"
+  }
+]
