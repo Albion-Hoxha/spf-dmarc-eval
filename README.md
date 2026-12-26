@@ -9,7 +9,7 @@ Email authentication (SPF, DKIM, DMARC) is what stops a spoofed "CEO" email from
 https://youtu.be/VUUeLwRLvyM (4:27, narrated with an AI-generated voice)
 
 ## Domain and expertise
-Cybersecurity: email security and SOC phishing triage. The tasks are built from RFC 7208 (SPF) and RFC 7489 (DMARC) as they are applied when deciding whether a message is spoofed and when fixing broken sender configurations. The author is a cybersecurity student and CTF team captain (1st place SFK CTF 2026) with blue-team experience (ICDC 2026).
+Cybersecurity: email security and SOC phishing triage. The tasks are built from RFC 7208 (SPF) and RFC 7489 (DMARC; replaced by RFC 9989 in May 2026, see *Which DMARC standard*) as they are applied when deciding whether a message is spoofed and when fixing broken sender configurations. The author is a cybersecurity student and CTF team captain (1st place SFK CTF 2026) with blue-team experience (ICDC 2026).
 
 ## What it tests and why it matters
 Each task is one realistic DNS configuration plus one message; the model must return `spf`, `dmarc` and `action`.
@@ -40,7 +40,7 @@ Two tiers, 20 tasks:
 | H03 | Redirect inside an include ends in `?all` (no match), subdomain falls under `sp=`, parent DKIM not aligned under `adkim=s` |
 | H04 | `a:host/28` authorizes the whole /28 |
 | H05 | Two DMARC records on one name: DMARC is not applied at all |
-| H06 | RFC 7489 does not walk to an intermediate domain (`eu.firma.com`) |
+| H06 | A record on an intermediate domain (`eu.firma.com`) does not override the organizational domain |
 | H07 | Three DKIM signatures: the aligned one failed, the passing subdomain one is not aligned under `adkim=s` |
 | H08 | IPv6 client: `a` compares against AAAA, ip4 ranges are irrelevant |
 | H09 | Void-lookup limit is never reached because the first include matches |
@@ -54,15 +54,24 @@ Two tiers, 20 tasks:
 - **Nothing to game.** The prompt contains the DNS data and the message, never the expected answer or the trap description; those live only in `tasks.json`, which the model does not see.
 - **Consistency check.** `variants.py` writes two meaning-preserving rewrites of every task to `variants.json`: v1 shuffles record order; v2 also renames every domain and permutes the three documentation IP blocks (all prefixes are /24 or longer, so CIDR relations hold). The engine recomputes each variant's answer and refuses to write one that changes. `grade.py` then reports, per model, in how many task families the answers to the original and its variants were identical.
 - **Agent mode** (`--mode agent`): the model sees only the message and must fetch DNS itself through a `dns_lookup(name, type)` tool backed by the same zone. Every lookup is logged in the raw results.
-- **Known simplification:** the organizational domain is the last two labels. This is exact for every domain in the task set (asserted in `test_truth.py`) but would need the Public Suffix List for domains like `co.uk`.
+- **The SPF engine passes the official test suite.** `test_spf_suite.py` runs the openspf.org suite for RFC 7208 through the same DNS mock the tasks use: 198 cases pass, 5 that simulate DNS timeouts are skipped.
+- **Known simplification:** under RFC 7489 the organizational domain is the last two labels. This is exact for every domain in the task set (asserted in `test_truth.py`) but would need the Public Suffix List for domains like `co.uk`.
+
+## Which DMARC standard
+[RFC 9989](https://www.rfc-editor.org/rfc/rfc9989.html) replaced RFC 7489 in May 2026, before this eval was written. The hackathon version missed that and described the DNS tree walk as a draft. What this means for the results:
+- **No answer changes.** `truth.py` implements both standards, and `test_rfc9989.py` checks that all 20 tasks and 40 variants have the same answer under each. A model that followed the new standard was not marked wrong for it.
+- **The prompt is unchanged.** It names RFC 7489, and every recorded reply was produced with it, so `run.py` and the default of `evaluate()` still use RFC 7489.
+- **The standards do differ elsewhere**, for example with `psd=n`, `np=`, `t=y`, a record only on an intermediate domain, or duplicate records on the From domain. `test_rfc9989.py` covers these cases; no task does yet.
 
 ## Setup and run
-Requires Python 3.10+ (tested on 3.14).
+Requires Python 3.11+ (tested on 3.14).
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate    Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 python test_truth.py                       # verifies the ground truth (no API key needed)
+python test_rfc9989.py                     # DMARC rules of RFC 9989
+pip install -r requirements-dev.txt && python test_spf_suite.py       # official SPF test suite
 cp .env.example .env                       # add GEMINI_API_KEY (free key from aistudio.google.com)
 python run.py --models gemini:gemini-3.5-flash-lite --runs 3          # 3 trials per task
 python run.py --models gemini:gemini-3.5-flash-lite --runs 1 --tasks-file variants.json --tier hard   # consistency
@@ -121,7 +130,7 @@ Quotes are from the replies in `results/raw/`; the matching transcripts are in `
 
 **1. Nested lookup budgets are not counted (H01: 0/3 for both small models, 2/2 for 3.6 Flash).** Flash-Lite and Gemma 4 evaluate the include chain as if there were no limit and report `pass` on the original and both variants. The matching vendor is only reached at the 11th DNS-querying term, so the correct result is `permerror`, and the message should be quarantined. Their twins H02 and H10 are answered correctly, so this is not a habit of always answering one way; the models simply never count.
 
-**2. Policy discovery walks the tree (H06: 0/3 for both small models).** Gemma 4 applies "the record at `_dmarc.eu.firma.com`" to a message from `mail.eu.firma.com` and quarantines it. RFC 7489 checks only the exact From domain and the organizational domain, so `sp=none` on the organizational record applies. Tree walking exists only in the DMARCbis draft.
+**2. Policy discovery walks the tree (H06: 0/3 for both small models).** Gemma 4 applies "the record at `_dmarc.eu.firma.com`" to a message from `mail.eu.firma.com` and quarantines it. RFC 7489 checks only the exact From domain and the organizational domain, so `sp=none` on the organizational record applies. The tree walk of RFC 9989 does query `eu.firma.com`, but then selects the record with the fewest labels, `firma.com`, so the verdict is wrong under both standards.
 
 **3. Include and redirect semantics let spoofed mail through (H03, T10).** On H03 Flash-Lite turns the `?all` inside a redirected include into the final SPF result (`neutral`), then calls a signature with `d=novatek.com` aligned with `support.novatek.com`, writing that under `adkim=s` "the domains match exactly". The message should be quarantined; the model accepts it. On T10 both small models skip the fact that an include target without an SPF record is a `permerror`.
 
@@ -159,4 +168,11 @@ This submission was built with heavy use of an AI coding assistant, and this sec
 - Tasks, prompts, engine glue, variants and grader were written for this hackathon (2026-10-30 to 2026-11-08); nothing existed before it. All domains and IPs are fictional or documentation ranges (RFC 5737, RFC 3849); no real company data.
 - No existing benchmark or dataset was used.
 - [pyspf](https://pypi.org/project/pyspf/) 2.0.14 (Python Software Foundation License) for SPF evaluation; [dnspython](https://pypi.org/project/dnspython/) (ISC) as its dependency.
-- RFC 7208 (SPF), RFC 7489 (DMARC).
+- RFC 7208 (SPF), RFC 7489 (DMARC), RFC 9989 (DMARC, current).
+- [openspf.org RFC 7208 test suite](third_party/README.md) (BSD license), added after the hackathon.
+
+## Changes since the hackathon
+The submitted version is the tag `v1-hackathon`. Since then: RFC 9989 support in the engine, the official SPF test suite, CNAME support in the DNS mock (the suite exposed that it was missing; no task uses CNAME), an exact match on `v=DMARC1`, corrected explanations for H05 and H06, continuous integration and a license. Tasks, answers, prompts, model replies and scores are unchanged. This work was also done with an AI coding assistant.
+
+## License
+MIT, see `LICENSE`. Files in `third_party/` keep their own license.

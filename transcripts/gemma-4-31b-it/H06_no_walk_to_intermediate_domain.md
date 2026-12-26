@@ -3,7 +3,7 @@
 Result: FAIL
 Graded answer: {"spf": "none", "dmarc": "fail", "action": "quarantine"}
 Expected: {"spf": "none", "dmarc": "fail", "action": "accept"}
-Why this task is hard: RFC 7489 checks only the exact From domain and the organizational domain; a record on the intermediate eu.firma.com is ignored.
+Why this task is hard: The policy comes from the exact From domain or the organizational domain; a record on the intermediate eu.firma.com does not apply.
 
 ## System prompt
 

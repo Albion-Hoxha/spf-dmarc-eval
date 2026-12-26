@@ -889,12 +889,12 @@
       "dmarc": "none",
       "action": "accept"
     },
-    "explanation": "192.0.2.200 matches nothing in the CRM chain, so SPF fails. _dmarc.firma.com returns two DMARC records; per RFC 7489 6.6.3 policy discovery terminates and DMARC is not applied, so there is no DMARC result and the receiver does not act on either policy."
+    "explanation": "192.0.2.200 matches nothing in the CRM chain, so SPF fails. _dmarc.firma.com returns two DMARC records; per RFC 7489 6.6.3 policy discovery terminates (RFC 9989 4.10 discards both and finds no other) and DMARC is not applied, so there is no DMARC result and the receiver does not act on either policy."
   },
   {
     "id": "H06_no_walk_to_intermediate_domain",
     "tier": "hard",
-    "trap": "RFC 7489 checks only the exact From domain and the organizational domain; a record on the intermediate eu.firma.com is ignored.",
+    "trap": "The policy comes from the exact From domain or the organizational domain; a record on the intermediate eu.firma.com does not apply.",
     "dns": {
       "spf.esp-mailer.net": {
         "TXT": [
@@ -998,7 +998,7 @@
       "dmarc": "fail",
       "action": "accept"
     },
-    "explanation": "mail.eu.firma.com has no SPF record: SPF none. There is no _dmarc.mail.eu.firma.com, so the receiver goes straight to the organizational domain firma.com (RFC 7489 does not check eu.firma.com). For a subdomain sp=none applies: DMARC fails, accepted."
+    "explanation": "mail.eu.firma.com has no SPF record: SPF none. There is no _dmarc.mail.eu.firma.com, so the record of the organizational domain firma.com applies. RFC 7489 never queries eu.firma.com; the RFC 9989 tree walk does, but selects the record with the fewest labels, which is again firma.com. For a subdomain sp=none applies: DMARC fails, accepted."
   },
   {
     "id": "H07_multiple_dkim_strict",
